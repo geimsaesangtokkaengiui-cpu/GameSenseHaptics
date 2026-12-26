@@ -47,7 +47,7 @@ jobs:
 
       - name: Fix source and Java version
         run: |
-          find "$PROJECT_DIR" -name "*.kt" -exec sed -i 's/\.setAudioFormat(/.setEncoding(/g' {} +
+          sed -i '155s/\.setAudioFormat(/.setEncoding(/' "$PROJECT_DIR/app/src/main/java/com/gamesense/haptics/CaptureService.kt"
 
           cat >> "$PROJECT_DIR/app/build.gradle.kts" <<'EOF'
 
