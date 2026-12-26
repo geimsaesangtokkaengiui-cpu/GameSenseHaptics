@@ -43,6 +43,10 @@ jobs:
         run: |
           unzip -q GameSenseHaptics-Android-source.zip -d extracted
 
+      - name: Fix Java and Kotlin version
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' extracted/GameSenseHaptics/app/build.gradle.kts
+
       - name: Build APK
         run: |
           gradle -p extracted/GameSenseHaptics --no-daemon assembleDebug
