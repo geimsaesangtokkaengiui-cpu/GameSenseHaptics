@@ -45,7 +45,15 @@ jobs:
 
       - name: Fix Java and Kotlin version
         run: |
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' extracted/GameSenseHaptics/app/build.gradle.kts
+          cat >> extracted/GameSenseHaptics/app/build.gradle.kts <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          EOF
 
       - name: Build APK
         run: |
